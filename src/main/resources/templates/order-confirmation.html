@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Order Confirmation</h1>
+    </header>
+    <div style="padding: 20px; background: white; border: 1px solid #ccc; border-radius: 8px;">
+        <h2>🎉 Order Placed Successfully!</h2>
+        <p>Thank you for your purchase. Your order details are below:</p>
+        <p>Your Order ID is: <strong><span th:text="${orderId}">12345</span></strong></p>
+        
+        <p>You will receive an email confirmation shortly.</p>
+        <p><a th:href="@{/}" style="color: #007bff; text-decoration: none; font-weight: bold;">Continue Shopping</a></p>
+    </div>
+</body>
+</html>

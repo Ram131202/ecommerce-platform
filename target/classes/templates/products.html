@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Catalog</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>E-Shop Catalog</h1>
+        <nav>
+            <div sec:authorize="isAuthenticated()">
+                Hello, <span sec:authentication="name">User</span>!
+                <a th:href="@{/cart}">View Cart (<span th:text="${cartItemCount}">0</span>)</a>
+                <a th:href="@{/logout}">Logout</a>
+            </div>
+            <div sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}">Login</a> | <a th:href="@{/register}">Register</a>
+            </div>
+            <div sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin/products}">Admin Panel</a>
+            </div>
+        </nav>
+    </header>
+    
+    <h2>Featured Products</h2>
+    
+    <div class="product-grid">
+        <div class="product-card" th:each="product : ${products}">
+            <h3 th:text="${product.name}">Product Name</h3>
+            <p th:text="${product.description}"></p>
+            <p style="font-size: 1.2em; color: #007bff;">Price: $<span th:text="${product.price}">99.99</span></p>
+            
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${product.id}" />
+                <input type="number" name="quantity" value="1" min="1" max="10" style="width: 50px; margin-right: 10px;">
+                <button type="submit" style="background-color: #28a745; color: white; border: none; padding: 8px;">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

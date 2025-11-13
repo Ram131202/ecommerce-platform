@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - E-Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container" style="width: 350px; margin: 100px auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; background: white;">
+    <h2>E-Shop Login</h2>
+    <div th:if="${param.error}" class="error">
+        Invalid username or password.
+    </div>
+    
+    <form method="POST" th:action="@{/login}">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required style="width: 90%; padding: 10px; margin: 8px 0;">
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required style="width: 90%; padding: 10px; margin: 8px 0;">
+        
+        <button type="submit" style="background-color: #007bff; color: white; padding: 10px; border: none; cursor: pointer; width: 100%; margin-top: 10px;">Log In</button>
+    </form>
+    <p style="text-align: center; margin-top: 15px;">New User? <a th:href="@{/register}">Register</a></p>
+</div>
+</body>
+</html>
